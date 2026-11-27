@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix Pakistan - Watch TV Shows Online, Watch Movies Online</title>
+    <style>
+      /* Reset & Base Dark Theme */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      body {
+        background-color: #000000;
+        color: #ffffff;
+        line-height: 1.5;
+      }
+
+      .divider {
+        height: 8px;
+        background-color: #232323;
+        width: 100%;
+      }
+
+      /* Navbar & Hero Section */
+      .hero {
+        position: relative;
+        min-height: 85vh;
+        background: url("https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=1600&q=80")
+          center/cover no-repeat;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.4) 60%,
+          rgba(0, 0, 0, 0.9) 100%
+        );
+        z-index: 1;
+      }
+
+      .navbar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 24px 8%;
+      }
+
+      .logo {
+        color: #e50914;
+        font-size: 2.2rem;
+        font-weight: 900;
+        letter-spacing: 2px;
+      }
+
+      .btn-signin {
+        background-color: #e50914;
+        color: #ffffff;
+        border: none;
+        padding: 8px 18px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      .btn-signin:hover {
+        background-color: #c11119;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        margin: auto;
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .hero-content h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 16px;
+      }
+
+      .subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 24px;
+      }
+
+      .cta-text {
+        font-size: 1.15rem;
+        margin-bottom: 20px;
+      }
+
+      .email-form {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .email-form input {
+        padding: 16px;
+        width: 360px;
+        max-width: 100%;
+        font-size: 1rem;
+        background-color: rgba(22, 22, 22, 0.8);
+        border: 1px solid #5e5e5e;
+        border-radius: 4px;
+        color: #ffffff;
+      }
+
+      .btn-get-started {
+        background-color: #e50914;
+        color: #ffffff;
+        border: none;
+        padding: 16px 28px;
+        font-size: 1.25rem;
+        font-weight: 700;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      .btn-get-started:hover {
+        background-color: #c11119;
+      }
+
+      /* Features Section (Flexbox) */
+      .feature-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 70px 5%;
+      }
+
+      .feature-row.reverse {
+        flex-direction: row-reverse;
+      }
+
+      .feature-text {
+        flex: 1;
+      }
+
+      .feature-text h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 16px;
+      }
+
+      .feature-text p {
+        font-size: 1.25rem;
+        color: #e5e5e5;
+      }
+
+      .feature-box {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+      }
+
+      .mock-screen {
+        width: 100%;
+        max-width: 420px;
+        height: 240px;
+        background-color: #141414;
+        border: 2px solid #333333;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        font-weight: bold;
+        color: #e50914;
+      }
+
+      /* FAQ Section */
+      .faq {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 70px 5%;
+        text-align: center;
+      }
+
+      .faq h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 32px;
+      }
+
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .faq-item {
+        background-color: #2d2d2d;
+        padding: 22px 26px;
+        font-size: 1.3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      .faq-item:hover {
+        background-color: #414141;
+      }
+
+      .plus {
+        font-size: 2rem;
+        line-height: 1;
+      }
+
+      /* Footer Section (CSS Grid) */
+      .footer {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 60px 5%;
+        color: #b3b3b3;
+      }
+
+      .footer-top {
+        margin-bottom: 24px;
+      }
+
+      .footer-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .footer-links a {
+        color: #b3b3b3;
+        font-size: 0.9rem;
+        text-decoration: underline;
+      }
+
+      .footer-links a:hover {
+        color: #ffffff;
+      }
+
+      .footer-country {
+        font-size: 0.9rem;
+      }
+
+      /* Media Queries for Mobile Responsiveness */
+      @media (max-width: 768px) {
+        .logo {
+          font-size: 1.6rem;
+        }
+
+        .hero-content h1 {
+          font-size: 2rem;
+        }
+
+        .subtitle {
+          font-size: 1.15rem;
+        }
+
+        .feature-row,
+        .feature-row.reverse {
+          flex-direction: column;
+          text-align: center;
+          padding: 50px 5%;
+        }
+
+        .feature-text h2,
+        .faq h2 {
+          font-size: 1.8rem;
+        }
+
+        .footer-links {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero & Navbar Section -->
+    <header class="hero">
+      <div class="overlay"></div>
+
+      <nav class="navbar">
+        <div class="logo">NETFLIX</div>
+        <button class="btn-signin">Sign In</button>
+      </nav>
+
+      <div class="hero-content">
+        <h1>Unlimited movies, TV shows, and more.</h1>
+        <p class="subtitle">Watch anywhere. Cancel anytime.</p>
+        <p class="cta-text">
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+
+        <form class="email-form">
+          <input type="email" placeholder="Email address" required />
+          <button type="submit" class="btn-get-started">
+            Get Started &gt;
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <div class="divider"></div>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="feature-row">
+        <div class="feature-text">
+          <h2>Enjoy on your TV.</h2>
+          <p>
+            Watch on Smart TVs, Playstation, Xbox, Chromecast, Apple TV, Blu-ray
+            players, and more.
+          </p>
+        </div>
+        <div class="feature-box">
+          <div class="mock-screen">📺 Smart TV Streaming</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="feature-row reverse">
+        <div class="feature-text">
+          <h2>Download your shows to watch offline.</h2>
+          <p>Save your favorites easily and always have something to watch.</p>
+        </div>
+        <div class="feature-box">
+          <div class="mock-screen">📱 Offline Downloads</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="feature-row">
+        <div class="feature-text">
+          <h2>Watch everywhere.</h2>
+          <p>
+            Stream unlimited movies and TV shows on your phone, tablet, laptop,
+            and TV.
+          </p>
+        </div>
+        <div class="feature-box">
+          <div class="mock-screen">💻 All Devices</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- FAQ Section (Static - No JS) -->
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <span>What is Netflix?</span>
+          <span class="plus">+</span>
+        </div>
+        <div class="faq-item">
+          <span>How much does Netflix cost?</span>
+          <span class="plus">+</span>
+        </div>
+        <div class="faq-item">
+          <span>Where can I watch?</span>
+          <span class="plus">+</span>
+        </div>
+        <div class="faq-item">
+          <span>How do I cancel?</span>
+          <span class="plus">+</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+      <p class="footer-top">Questions? Contact us.</p>
+      <div class="footer-links">
+        <a href="#">FAQ</a>
+        <a href="#">Help Center</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Privacy</a>
+        <a href="#">Cookie Preferences</a>
+        <a href="#">Corporate Information</a>
+      </div>
+      <p class="footer-country">Netflix Pakistan</p>
+    </footer>
+  </body>
+</html>
